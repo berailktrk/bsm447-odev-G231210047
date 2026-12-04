@@ -1,19 +1,75 @@
-import { useState } from 'react';
-import { FlatList, Text, TextInput, TouchableOpacity, StyleSheet, View } from 'react-native';
-
-// GEÇİCİ: Varyant belli olunca bu dizi API'den (fetch + useEffect) gelecek.
-const DEMO = [
-  { uuid: 'demo-1', displayName: 'Örnek Kayıt 1' },
-  { uuid: 'demo-2', displayName: 'Örnek Kayıt 2' },
-];
+import { useCallback, useEffect, useState } from 'react';
+import {
+  ActivityIndicator,
+  Button,
+  FlatList,
+  Image,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import { fetchItems } from '../api';
+import { PAGE_SIZE } from '../config';
 
 export default function ListScreen({ navigation }) {
+  const [items, setItems] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [query, setQuery] = useState('');
+  // Ek kural 6: ekranda kaç kayıt görünüyor (önce 10).
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      setItems(await fetchItems());
+    } catch (e) {
+      setError('Bağlantı yok. Veri alınamadı.');
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  // Ekran ilk açıldığında veriyi bir kez çeker.
+  useEffect(() => {
+    load();
+  }, [load]);
 
   // Arama büyük/küçük harfe duyarsız.
-  const filtered = DEMO.filter((item) =>
+  const filtered = items.filter((item) =>
     item.displayName.toLowerCase().includes(query.trim().toLowerCase())
   );
+
+  // Süzülmüş listenin yalnızca ilk visibleCount kaydı gösterilir.
+  const visible = filtered.slice(0, visibleCount);
+  const hasMore = filtered.length > visibleCount;
+
+  // Arama değişince sayfalama başa döner.
+  const onChangeQuery = (text) => {
+    setQuery(text);
+    setVisibleCount(PAGE_SIZE);
+  };
+
+  if (loading) {
+    return (
+      <View style={styles.center}>
+        <ActivityIndicator size="large" />
+        <Text style={styles.info}>Yükleniyor…</Text>
+      </View>
+    );
+  }
+
+  if (error) {
+    return (
+      <View style={styles.center}>
+        <Text style={styles.info}>{error}</Text>
+        <Button title="Tekrar dene" onPress={load} />
+      </View>
+    );
+  }
 
   return (
     <View style={styles.container}>
@@ -21,16 +77,25 @@ export default function ListScreen({ navigation }) {
         style={styles.search}
         placeholder="Ara..."
         value={query}
-        onChangeText={setQuery}
+        onChangeText={onChangeQuery}
       />
       <FlatList
-        data={filtered}
+        data={visible}
         keyExtractor={(item) => item.uuid}
+        ListFooterComponent={
+          hasMore ? (
+            <Button
+              title="Daha fazla"
+              onPress={() => setVisibleCount((n) => n + PAGE_SIZE)}
+            />
+          ) : null
+        }
         renderItem={({ item }) => (
           <TouchableOpacity
             style={styles.row}
             onPress={() => navigation.navigate('Detay', { item })}
           >
+            <Image source={{ uri: item.displayIcon }} style={styles.icon} />
             <Text style={styles.title}>{item.displayName}</Text>
           </TouchableOpacity>
         )}
@@ -41,6 +106,8 @@ export default function ListScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, padding: 12 },
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12 },
+  info: { fontSize: 16 },
   search: {
     borderWidth: 1,
     borderColor: '#ccc',
@@ -48,6 +115,14 @@ const styles = StyleSheet.create({
     padding: 10,
     marginBottom: 12,
   },
-  row: { padding: 14, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: '#bbb' },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    padding: 10,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderColor: '#bbb',
+  },
+  icon: { width: 48, height: 48 },
   title: { fontSize: 16 },
 });

@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { FlatList, Text, TouchableOpacity, StyleSheet, View } from 'react-native';
+import { FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { getSaved } from '../storage';
 
@@ -24,6 +24,7 @@ export default function SavedScreen({ navigation }) {
             style={styles.row}
             onPress={() => navigation.navigate('Detay', { item })}
           >
+            <Image source={{ uri: item.displayIcon }} style={styles.icon} />
             <Text style={styles.title}>{item.displayName}</Text>
           </TouchableOpacity>
         )}
@@ -34,7 +35,15 @@ export default function SavedScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, padding: 12 },
-  row: { padding: 14, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: '#bbb' },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    padding: 10,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderColor: '#bbb',
+  },
+  icon: { width: 48, height: 48 },
   title: { fontSize: 16 },
   empty: { textAlign: 'center', marginTop: 40, color: '#888' },
 });
