@@ -82,6 +82,7 @@ export default function ListScreen({ navigation }) {
       <FlatList
         data={visible}
         keyExtractor={(item) => item.uuid}
+        ListEmptyComponent={<Text style={styles.empty}>Sonuç bulunamadı</Text>}
         ListFooterComponent={
           hasMore ? (
             <Button
@@ -96,7 +97,12 @@ export default function ListScreen({ navigation }) {
             onPress={() => navigation.navigate('Detay', { item })}
           >
             <Image source={{ uri: item.displayIcon }} style={styles.icon} />
-            <Text style={styles.title}>{item.displayName}</Text>
+            <View>
+              <Text style={styles.title}>{item.displayName}</Text>
+              {item.shopData?.categoryText ? (
+                <Text style={styles.subtitle}>{item.shopData.categoryText}</Text>
+              ) : null}
+            </View>
           </TouchableOpacity>
         )}
       />
@@ -125,4 +131,6 @@ const styles = StyleSheet.create({
   },
   icon: { width: 48, height: 48 },
   title: { fontSize: 16 },
+  subtitle: { fontSize: 12, color: '#888' },
+  empty: { textAlign: 'center', marginTop: 40, color: '#888' },
 });

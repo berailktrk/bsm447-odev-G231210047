@@ -8,6 +8,18 @@ export async function fetchItems() {
     throw new Error('Sunucu hatası: ' + response.status);
   }
   const json = await response.json();
-  // Görseli olmayan kayıtlar listeden çıkarılır.
-  return json.data.filter((item) => item.displayIcon);
+  return (
+    json.data
+      // Görseli olmayan kayıtlar listeden çıkarılır.
+      .filter((item) => item.displayIcon)
+      // Ham kayıt ~170 KB (yüzlerce kaplama içerir); yalnızca kullandığımız alanları
+      // tutarız ki AsyncStorage'a yazılan kayıtlar küçük kalsın.
+      .map((item) => ({
+        uuid: item.uuid,
+        displayName: item.displayName,
+        displayIcon: item.displayIcon,
+        shopData: { cost: item.shopData?.cost, categoryText: item.shopData?.categoryText },
+        weaponStats: { magazineSize: item.weaponStats?.magazineSize },
+      }))
+  );
 }

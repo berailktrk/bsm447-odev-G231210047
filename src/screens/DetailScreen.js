@@ -36,6 +36,7 @@ export default function DetailScreen({ route, navigation }) {
     <View style={styles.container}>
       <Image source={{ uri: item.displayIcon }} style={styles.image} resizeMode="contain" />
       <Text style={styles.title}>{item.displayName}</Text>
+      <Text style={styles.line}>Kategori: {item.shopData?.categoryText ?? '—'}</Text>
       <Text style={styles.line}>Fiyat: {priceText}</Text>
       <Text style={styles.line}>Şarjör: {magazineText}</Text>
       <Button title={saved ? 'Kaydedilenlerden çıkar' : 'Kaydet'} onPress={toggle} />
