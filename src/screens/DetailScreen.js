@@ -19,7 +19,8 @@ export default function DetailScreen({ route, navigation }) {
   // Yakın dövüş silahında shopData ve weaponStats boştur; "—" gösterilir.
   const cost = item.shopData?.cost;
   const priceText = cost == null ? '—' : cost === 0 ? 'Ücretsiz' : cost + ' kredi';
-  const magazine = item.weaponStats?.magazineSize;
+  const stats = item.weaponStats ?? {};
+  const magazine = stats.magazineSize;
   const magazineText = magazine == null ? '—' : String(magazine);
 
   const toggle = async () => {
@@ -39,6 +40,10 @@ export default function DetailScreen({ route, navigation }) {
       <Text style={styles.line}>Kategori: {item.shopData?.categoryText ?? '—'}</Text>
       <Text style={styles.line}>Fiyat: {priceText}</Text>
       <Text style={styles.line}>Şarjör: {magazineText}</Text>
+      <Text style={styles.line}>Ateş hızı: {stats.fireRate ?? '—'}</Text>
+      <Text style={styles.line}>
+        Doldurma süresi: {stats.reloadTimeSeconds != null ? stats.reloadTimeSeconds + ' sn' : '—'}
+      </Text>
       <Button title={saved ? 'Kaydedilenlerden çıkar' : 'Kaydet'} onPress={toggle} />
     </View>
   );

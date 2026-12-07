@@ -19,7 +19,11 @@ export async function fetchItems() {
         displayName: item.displayName,
         displayIcon: item.displayIcon,
         shopData: { cost: item.shopData?.cost, categoryText: item.shopData?.categoryText },
-        weaponStats: { magazineSize: item.weaponStats?.magazineSize },
+        weaponStats: {
+          magazineSize: item.weaponStats?.magazineSize,
+          fireRate: item.weaponStats?.fireRate,
+          reloadTimeSeconds: item.weaponStats?.reloadTimeSeconds,
+        },
       }))
   );
 }
