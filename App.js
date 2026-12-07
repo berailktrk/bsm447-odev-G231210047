@@ -1,3 +1,4 @@
+import { Text } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -12,8 +13,16 @@ const Stack = createNativeStackNavigator();
 function Tabs() {
   return (
     <Tab.Navigator>
-      <Tab.Screen name="Liste" component={ListScreen} />
-      <Tab.Screen name="Kaydedilenler" component={SavedScreen} />
+      <Tab.Screen
+        name="Liste"
+        component={ListScreen}
+        options={{ tabBarIcon: () => <Text style={{ fontSize: 20 }}>🔫</Text> }}
+      />
+      <Tab.Screen
+        name="Kaydedilenler"
+        component={SavedScreen}
+        options={{ tabBarIcon: () => <Text style={{ fontSize: 20 }}>⭐</Text> }}
+      />
     </Tab.Navigator>
   );
 }
