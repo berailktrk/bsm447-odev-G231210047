@@ -1,7 +1,9 @@
 import { useCallback, useState } from 'react';
-import { FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { getSaved } from '../storage';
+import { colors } from '../theme';
+import WeaponRow from '../components/WeaponRow';
 
 export default function SavedScreen({ navigation }) {
   const [items, setItems] = useState([]);
@@ -18,15 +20,10 @@ export default function SavedScreen({ navigation }) {
       <FlatList
         data={items}
         keyExtractor={(item) => item.uuid}
+        showsVerticalScrollIndicator={false}
         ListEmptyComponent={<Text style={styles.empty}>Henüz kayıt yok</Text>}
         renderItem={({ item }) => (
-          <TouchableOpacity
-            style={styles.row}
-            onPress={() => navigation.navigate('Detay', { item })}
-          >
-            <Image source={{ uri: item.displayIcon }} style={styles.icon} />
-            <Text style={styles.title}>{item.displayName}</Text>
-          </TouchableOpacity>
+          <WeaponRow item={item} onPress={() => navigation.navigate('Detay', { item })} />
         )}
       />
     </View>
@@ -34,16 +31,6 @@ export default function SavedScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 12 },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    padding: 10,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderColor: '#bbb',
-  },
-  icon: { width: 48, height: 48 },
-  title: { fontSize: 16 },
-  empty: { textAlign: 'center', marginTop: 40, color: '#888' },
+  container: { flex: 1, padding: 14, backgroundColor: colors.background },
+  empty: { textAlign: 'center', marginTop: 40, color: colors.muted, fontSize: 16 },
 });

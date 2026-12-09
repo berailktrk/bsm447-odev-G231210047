@@ -1,17 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
-import {
-  ActivityIndicator,
-  Button,
-  FlatList,
-  Image,
-  StyleSheet,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { ActivityIndicator, FlatList, StyleSheet, Text, TextInput, View } from 'react-native';
 import { fetchItems } from '../api';
 import { PAGE_SIZE } from '../config';
+import { colors } from '../theme';
+import PrimaryButton from '../components/PrimaryButton';
+import WeaponRow from '../components/WeaponRow';
 
 export default function ListScreen({ navigation }) {
   const [items, setItems] = useState([]);
@@ -56,7 +49,7 @@ export default function ListScreen({ navigation }) {
   if (loading) {
     return (
       <View style={styles.center}>
-        <ActivityIndicator size="large" />
+        <ActivityIndicator size="large" color={colors.primary} />
         <Text style={styles.info}>Yükleniyor…</Text>
       </View>
     );
@@ -66,7 +59,7 @@ export default function ListScreen({ navigation }) {
     return (
       <View style={styles.center}>
         <Text style={styles.info}>{error}</Text>
-        <Button title="Tekrar dene" onPress={load} />
+        <PrimaryButton title="Tekrar dene" onPress={load} />
       </View>
     );
   }
@@ -75,35 +68,27 @@ export default function ListScreen({ navigation }) {
     <View style={styles.container}>
       <TextInput
         style={styles.search}
-        placeholder="Ara..."
+        placeholder="Silah ara..."
+        placeholderTextColor={colors.muted}
         value={query}
         onChangeText={onChangeQuery}
       />
       <FlatList
         data={visible}
         keyExtractor={(item) => item.uuid}
+        showsVerticalScrollIndicator={false}
         ListEmptyComponent={<Text style={styles.empty}>Sonuç bulunamadı</Text>}
         ListFooterComponent={
           hasMore ? (
-            <Button
+            <PrimaryButton
               title="Daha fazla"
+              outline
               onPress={() => setVisibleCount((n) => n + PAGE_SIZE)}
             />
           ) : null
         }
         renderItem={({ item }) => (
-          <TouchableOpacity
-            style={styles.row}
-            onPress={() => navigation.navigate('Detay', { item })}
-          >
-            <Image source={{ uri: item.displayIcon }} style={styles.icon} />
-            <View>
-              <Text style={styles.title}>{item.displayName}</Text>
-              {item.shopData?.categoryText ? (
-                <Text style={styles.subtitle}>{item.shopData.categoryText}</Text>
-              ) : null}
-            </View>
-          </TouchableOpacity>
+          <WeaponRow item={item} onPress={() => navigation.navigate('Detay', { item })} />
         )}
       />
     </View>
@@ -111,26 +96,25 @@ export default function ListScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 12 },
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12 },
-  info: { fontSize: 16 },
-  search: {
-    borderWidth: 1,
-    borderColor: '#ccc',
-    borderRadius: 8,
-    padding: 10,
-    marginBottom: 12,
-  },
-  row: {
-    flexDirection: 'row',
+  container: { flex: 1, padding: 14, backgroundColor: colors.background },
+  center: {
+    flex: 1,
     alignItems: 'center',
-    gap: 12,
-    padding: 10,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderColor: '#bbb',
+    justifyContent: 'center',
+    gap: 14,
+    backgroundColor: colors.background,
   },
-  icon: { width: 48, height: 48 },
-  title: { fontSize: 16 },
-  subtitle: { fontSize: 12, color: '#888' },
-  empty: { textAlign: 'center', marginTop: 40, color: '#888' },
+  info: { fontSize: 16, color: colors.text },
+  search: {
+    backgroundColor: colors.card,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: 4,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    fontSize: 16,
+    marginBottom: 12,
+    color: colors.text,
+  },
+  empty: { textAlign: 'center', marginTop: 40, color: colors.muted, fontSize: 16 },
 });
