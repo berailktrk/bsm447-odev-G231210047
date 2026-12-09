@@ -32,7 +32,7 @@ function Tabs() {
       <Tab.Screen
         name="Liste"
         component={ListScreen}
-        options={{ tabBarIcon: () => <Text style={{ fontSize: 20 }}>🔫</Text> }}
+        options={{ tabBarIcon: () => <Text style={{ fontSize: 20 }}>🎯</Text> }}
       />
       <Tab.Screen
         name="Kaydedilenler"

@@ -5,9 +5,9 @@ import { cardShadow, colors } from '../theme';
 import PrimaryButton from '../components/PrimaryButton';
 
 // "Etiket ↔ değer" biçiminde iki sütunlu satır.
-function InfoRow({ label, value }) {
+function InfoRow({ label, value, last }) {
   return (
-    <View style={styles.infoRow}>
+    <View style={[styles.infoRow, last && styles.lastRow]}>
       <Text style={styles.label}>{label}</Text>
       <Text style={styles.value}>{value}</Text>
     </View>
@@ -56,7 +56,7 @@ export default function DetailScreen({ route, navigation }) {
         <InfoRow label="Fiyat" value={priceText} />
         <InfoRow label="Şarjör" value={magazineText} />
         <InfoRow label="Ateş hızı" value={stats.fireRate ?? '—'} />
-        <InfoRow label="Doldurma süresi" value={reloadText} />
+        <InfoRow label="Doldurma süresi" value={reloadText} last />
       </View>
       <PrimaryButton
         title={saved ? 'Kaydedilenlerden çıkar' : 'Kaydet'}
@@ -100,6 +100,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderColor: colors.border,
   },
+  lastRow: { borderBottomWidth: 0 },
   label: { fontSize: 16, color: colors.muted },
   value: { fontSize: 16, fontWeight: '600', color: colors.text },
 });

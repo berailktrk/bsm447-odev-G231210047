@@ -1,4 +1,4 @@
-﻿{
+{
   "expo": {
     "name": "Valorant Rehberi",
     "slug": "bsm447-odev-G231210047",
@@ -10,8 +10,9 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.berailktrk.bsm447",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#181C26",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -22,4 +23,3 @@
     }
   }
 }
-

@@ -11,7 +11,7 @@ export default function PrimaryButton({ title, onPress, outline }) {
         pressed && { opacity: 0.8 },
       ]}
     >
-      <Text style={[styles.text, outline && { color: colors.primary }]}>{title}</Text>
+      <Text style={[styles.text, outline && { color: colors.primary }]}>{title.toLocaleUpperCase('tr-TR')}</Text>
     </Pressable>
   );
 }
@@ -32,6 +32,5 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: '800',
     letterSpacing: 1.5,
-    textTransform: 'uppercase',
   },
 });

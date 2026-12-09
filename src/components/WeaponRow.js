@@ -14,7 +14,7 @@ export default function WeaponRow({ item, onPress }) {
       <View style={styles.texts}>
         <Text style={styles.title}>{item.displayName}</Text>
         {item.shopData?.categoryText ? (
-          <Text style={styles.subtitle}>{item.shopData.categoryText}</Text>
+          <Text style={styles.subtitle}>{item.shopData.categoryText.toLocaleUpperCase('tr-TR')}</Text>
         ) : null}
       </View>
       <Text style={styles.chevron}>›</Text>
@@ -49,7 +49,6 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: colors.primary,
     marginTop: 3,
-    textTransform: 'uppercase',
     letterSpacing: 0.5,
   },
   chevron: { fontSize: 28, color: colors.muted, marginRight: 4 },
