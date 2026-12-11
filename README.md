@@ -8,8 +8,8 @@
 
 ## Ekranlar
 
-- **Liste:** Silahlar API'den çalışma anında çekilir (`fetch` + `useEffect`), `FlatList` ile listelenir. Üstteki arama kutusu büyük/küçük harfe duyarsız süzer. Yükleniyor göstergesi ve hata durumunda "Tekrar dene" düğmesi vardır.
-- **Detay:** Silahın görseli, fiyatı ve şarjör kapasitesi. "Kaydet / Kaydedilenlerden çıkar" düğmesi burada.
+- **Liste:** Silahlar API'den çalışma anında çekilir (`fetch` + `useEffect`), `FlatList` ile listelenir. Üstteki arama kutusu büyük/küçük harfe duyarsız süzer, altındaki kategori düğmeleri listeyi silah türüne göre daraltır. Liste aşağı çekilerek yenilenir. Yükleniyor göstergesi ve hata durumunda "Tekrar dene" düğmesi vardır.
+- **Detay:** Silahın görseli, kategorisi, fiyatı, şarjör kapasitesi, ateş hızı ve doldurma süresi. "Kaydet / Kaydedilenlerden çıkar" düğmesi burada.
 - **Kaydedilenler:** Kaydedilen silahlar. Boşken "Henüz kayıt yok" yazar.
 
 Düzen: Liste ve Kaydedilenler alt sekmelerde (Bottom Tab), Detay Stack ile bunların üstünde açılır. Detay kaydı `route.params` ile alır.
@@ -19,6 +19,15 @@ Düzen: Liste ve Kaydedilenler alt sekmelerde (Bottom Tab), Detay Stack ile bunl
 ```
 npm install
 npx expo start
+```
+
+## APK üretme
+
+Ayarlar `eas.json` içindeki `preview` profilindedir (APK, dahili dağıtım). Expo hesabı gerekir:
+
+```
+npx eas-cli login
+npx eas-cli build -p android --profile preview
 ```
 
 ## Ekran görüntüleri

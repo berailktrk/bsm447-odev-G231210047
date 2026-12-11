@@ -1,8 +1,18 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, FlatList, StyleSheet, Text, TextInput, View } from 'react-native';
+import {
+  ActivityIndicator,
+  Alert,
+  FlatList,
+  RefreshControl,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
 import { fetchItems } from '../api';
 import { PAGE_SIZE } from '../config';
 import { colors } from '../theme';
+import CategoryChips from '../components/CategoryChips';
 import PrimaryButton from '../components/PrimaryButton';
 import WeaponRow from '../components/WeaponRow';
 
@@ -11,6 +21,8 @@ export default function ListScreen({ navigation }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [query, setQuery] = useState('');
+  const [category, setCategory] = useState(null);
+  const [refreshing, setRefreshing] = useState(false);
   // Ek kural 6: ekranda kaç kayıt görünüyor (önce 10).
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
@@ -31,9 +43,26 @@ export default function ListScreen({ navigation }) {
     load();
   }, [load]);
 
-  // Arama büyük/küçük harfe duyarsız.
-  const filtered = items.filter((item) =>
-    item.displayName.toLowerCase().includes(query.trim().toLowerCase())
+  // Aşağı çekince yeniler; hata olursa eldeki liste ekranda kalır.
+  const refresh = async () => {
+    setRefreshing(true);
+    try {
+      setItems(await fetchItems());
+    } catch (e) {
+      Alert.alert('Bağlantı yok', 'Liste yenilenemedi.');
+    } finally {
+      setRefreshing(false);
+    }
+  };
+
+  // Kategoriler API'den gelen kayıtlardan çıkarılır.
+  const categories = [...new Set(items.map((item) => item.shopData?.categoryText).filter(Boolean))];
+
+  // Arama (büyük/küçük harfe duyarsız) ve kategori birlikte süzer.
+  const filtered = items.filter(
+    (item) =>
+      item.displayName.toLowerCase().includes(query.trim().toLowerCase()) &&
+      (category === null || item.shopData?.categoryText === category)
   );
 
   // Süzülmüş listenin yalnızca ilk visibleCount kaydı gösterilir.
@@ -43,6 +72,11 @@ export default function ListScreen({ navigation }) {
   // Arama değişince sayfalama başa döner.
   const onChangeQuery = (text) => {
     setQuery(text);
+    setVisibleCount(PAGE_SIZE);
+  };
+
+  const onSelectCategory = (value) => {
+    setCategory(value);
     setVisibleCount(PAGE_SIZE);
   };
 
@@ -73,7 +107,20 @@ export default function ListScreen({ navigation }) {
         value={query}
         onChangeText={onChangeQuery}
       />
+      <CategoryChips categories={categories} selected={category} onSelect={onSelectCategory} />
+      <Text style={styles.count}>
+        {visible.length} / {filtered.length} silah gösteriliyor
+      </Text>
       <FlatList
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={refresh}
+            colors={[colors.primary]}
+            progressBackgroundColor={colors.card}
+            tintColor={colors.primary}
+          />
+        }
         data={visible}
         keyExtractor={(item) => item.uuid}
         showsVerticalScrollIndicator={false}
@@ -116,5 +163,6 @@ const styles = StyleSheet.create({
     marginBottom: 12,
     color: colors.text,
   },
+  count: { color: colors.muted, fontSize: 13, marginBottom: 8 },
   empty: { textAlign: 'center', marginTop: 40, color: colors.muted, fontSize: 16 },
 });
