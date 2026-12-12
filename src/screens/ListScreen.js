@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 import { fetchItems } from '../api';
 import { PAGE_SIZE } from '../config';
+import { matchesQuery } from '../search';
 import { colors } from '../theme';
 import CategoryChips from '../components/CategoryChips';
 import PrimaryButton from '../components/PrimaryButton';
@@ -58,10 +59,10 @@ export default function ListScreen({ navigation }) {
   // Kategoriler API'den gelen kayıtlardan çıkarılır.
   const categories = [...new Set(items.map((item) => item.shopData?.categoryText).filter(Boolean))];
 
-  // Arama (büyük/küçük harfe duyarsız) ve kategori birlikte süzer.
+  // Arama (büyük/küçük harfe duyarsız, bkz. search.js) ve kategori birlikte süzer.
   const filtered = items.filter(
     (item) =>
-      item.displayName.toLowerCase().includes(query.trim().toLowerCase()) &&
+      matchesQuery(item.displayName, query) &&
       (category === null || item.shopData?.categoryText === category)
   );
 

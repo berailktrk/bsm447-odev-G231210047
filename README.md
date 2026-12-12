@@ -14,12 +14,34 @@
 
 Düzen: Liste ve Kaydedilenler alt sekmelerde (Bottom Tab), Detay Stack ile bunların üstünde açılır. Detay kaydı `route.params` ile alır.
 
+## Proje yapısı
+
+| Dosya | Görevi |
+|---|---|
+| `App.js` | Alt sekmeler ve Stack navigasyonu |
+| `src/screens/` | Liste, Detay ve Kaydedilenler ekranları |
+| `src/components/` | Ortak bileşenler: silah satırı, düğme, kategori seçimi |
+| `src/api.js` | API'den veri çeker, yalnızca kullanılan alanları alır |
+| `src/storage.js` | AsyncStorage ile kaydetme, silme ve okuma |
+| `src/search.js` | Türkçe harflere uygun arama |
+| `src/config.js` | API adresi ve sayfa boyutu (10) |
+| `src/theme.js` | Renkler |
+
+## Veri akışı
+
+1. Liste açılınca `fetchItems()` API'den silahları çeker, görseli olmayanları eler.
+2. Arama ve kategori listeyi süzer; süzülen listenin ilk 10 kaydı gösterilir. Arama veya kategori değişince sayı yine 10'a döner.
+3. Satıra dokununca kayıt `route.params` ile Detay ekranına gider.
+4. "Kaydet" kaydı AsyncStorage'a yazar. Kaydedilenler sekmesi her açılışta listeyi yeniden okur (`useFocusEffect`).
+
 ## Çalıştırma
 
 ```
 npm install
 npx expo start
 ```
+
+Testleri çalıştırmak için: `npm test`
 
 ## APK üretme
 
@@ -32,7 +54,9 @@ npx eas-cli build -p android --profile preview
 
 ## Ekran görüntüleri
 
-_Eklenecek._
+| Liste | Detay | Kaydedilenler |
+|---|---|---|
+| <img src="docs/1-liste.png" width="240" alt="Liste ekranı"> | <img src="docs/2-detay.png" width="240" alt="Detay ekranı"> | <img src="docs/3-kaydedilenler.png" width="240" alt="Kaydedilenler ekranı"> |
 
 ## APK
 
@@ -40,4 +64,4 @@ _Eklenecek._
 
 ## Ekran kaydı
 
-_Eklenecek._
+[Uygulama tanıtım videosu (1 dakikadan kısa, Android emülatör)](docs/ekran-kaydi.mp4)
