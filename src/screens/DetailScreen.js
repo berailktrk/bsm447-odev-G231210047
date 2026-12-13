@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { isSaved, removeItem, saveItem } from '../storage';
 import { cardShadow, colors } from '../theme';
+import DamageTable from '../components/DamageTable';
 import PrimaryButton from '../components/PrimaryButton';
 
 // "Etiket ↔ değer" biçiminde iki sütunlu satır.
@@ -58,6 +59,7 @@ export default function DetailScreen({ route, navigation }) {
         <InfoRow label="Ateş hızı" value={stats.fireRate ?? '—'} />
         <InfoRow label="Doldurma süresi" value={reloadText} last />
       </View>
+      <DamageTable ranges={stats.damageRanges} />
       <PrimaryButton
         title={saved ? 'Kaydedilenlerden çıkar' : 'Kaydet'}
         outline={saved}

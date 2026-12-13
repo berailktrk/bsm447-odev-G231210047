@@ -23,6 +23,7 @@ export async function fetchItems() {
           magazineSize: item.weaponStats?.magazineSize,
           fireRate: item.weaponStats?.fireRate,
           reloadTimeSeconds: item.weaponStats?.reloadTimeSeconds,
+          damageRanges: item.weaponStats?.damageRanges,
         },
       }))
   );
