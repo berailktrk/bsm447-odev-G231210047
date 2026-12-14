@@ -1,8 +1,10 @@
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { priceText } from '../price';
 import { cardShadow, colors } from '../theme';
 
 // Liste ve Kaydedilenler ekranlarında ortak kullanılan silah satırı.
-export default function WeaponRow({ item, onPress }) {
+// onRemove verilirse sağda ok yerine kaldırma düğmesi çıkar.
+export default function WeaponRow({ item, onPress, onRemove }) {
   return (
     <Pressable
       onPress={onPress}
@@ -16,8 +18,23 @@ export default function WeaponRow({ item, onPress }) {
         {item.shopData?.categoryText ? (
           <Text style={styles.subtitle}>{item.shopData.categoryText.toLocaleUpperCase('tr-TR')}</Text>
         ) : null}
+        {item.shopData?.cost != null ? (
+          <Text style={styles.price}>{priceText(item.shopData.cost)}</Text>
+        ) : null}
       </View>
-      <Text style={styles.chevron}>›</Text>
+      {onRemove ? (
+        <Pressable
+          onPress={onRemove}
+          hitSlop={8}
+          accessibilityRole="button"
+          accessibilityLabel={`${item.displayName} kaydını kaldır`}
+          style={({ pressed }) => [styles.remove, pressed && { opacity: 0.6 }]}
+        >
+          <Text style={styles.removeText}>✕</Text>
+        </Pressable>
+      ) : (
+        <Text style={styles.chevron}>›</Text>
+      )}
     </Pressable>
   );
 }
@@ -51,5 +68,16 @@ const styles = StyleSheet.create({
     marginTop: 3,
     letterSpacing: 0.5,
   },
+  price: { fontSize: 13, color: colors.muted, marginTop: 3 },
+  remove: {
+    width: 40,
+    height: 40,
+    borderRadius: 4,
+    borderWidth: 1,
+    borderColor: colors.border,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  removeText: { fontSize: 16, color: colors.primary, fontWeight: '800' },
   chevron: { fontSize: 28, color: colors.muted, marginRight: 4 },
 });

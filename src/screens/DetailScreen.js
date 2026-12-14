@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { priceText } from '../price';
 import { isSaved, removeItem, saveItem } from '../storage';
 import { cardShadow, colors } from '../theme';
 import DamageTable from '../components/DamageTable';
@@ -30,8 +31,6 @@ export default function DetailScreen({ route, navigation }) {
   }, [navigation, item.displayName]);
 
   // Yakın dövüş silahında shopData ve weaponStats boştur; "—" gösterilir.
-  const cost = item.shopData?.cost;
-  const priceText = cost == null ? '—' : cost === 0 ? 'Ücretsiz' : cost + ' kredi';
   const stats = item.weaponStats ?? {};
   const magazineText = stats.magazineSize == null ? '—' : String(stats.magazineSize);
   const reloadText = stats.reloadTimeSeconds != null ? stats.reloadTimeSeconds + ' sn' : '—';
@@ -54,7 +53,7 @@ export default function DetailScreen({ route, navigation }) {
       <Text style={styles.title}>{item.displayName}</Text>
       <View style={styles.card}>
         <InfoRow label="Kategori" value={item.shopData?.categoryText ?? '—'} />
-        <InfoRow label="Fiyat" value={priceText} />
+        <InfoRow label="Fiyat" value={priceText(item.shopData?.cost)} />
         <InfoRow label="Şarjör" value={magazineText} />
         <InfoRow label="Ateş hızı" value={stats.fireRate ?? '—'} />
         <InfoRow label="Doldurma süresi" value={reloadText} last />

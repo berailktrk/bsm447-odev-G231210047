@@ -8,9 +8,9 @@
 
 ## Ekranlar
 
-- **Liste:** Silahlar API'den çalışma anında çekilir (`fetch` + `useEffect`), `FlatList` ile listelenir. Üstteki arama kutusu büyük/küçük harfe duyarsız süzer, altındaki kategori düğmeleri listeyi silah türüne göre daraltır. Liste aşağı çekilerek yenilenir. Yükleniyor göstergesi ve hata durumunda "Tekrar dene" düğmesi vardır.
+- **Liste:** Her satırda silahın görseli, türü ve fiyatı yazar. Silahlar API'den çalışma anında çekilir (`fetch` + `useEffect`), `FlatList` ile listelenir. Üstteki arama kutusu büyük/küçük harfe duyarsız süzer, altındaki kategori düğmeleri listeyi silah türüne göre daraltır. Liste aşağı çekilerek yenilenir. Yükleniyor göstergesi ve hata durumunda "Tekrar dene" düğmesi vardır.
 - **Detay:** Silahın görseli, kategorisi, fiyatı, şarjör kapasitesi, ateş hızı ve doldurma süresi; altında mesafeye göre kafa, gövde ve bacak hasarı tablosu. "Kaydet / Kaydedilenlerden çıkar" düğmesi burada.
-- **Kaydedilenler:** Kaydedilen silahlar. Boşken "Henüz kayıt yok" yazar.
+- **Kaydedilenler:** Kaydedilen silahlar ve sayısı. Satırdaki ✕ düğmesi onay sorup kaydı çıkarır. Boşken "Henüz kayıt yok" yazar.
 
 Düzen: Liste ve Kaydedilenler alt sekmelerde (Bottom Tab), Detay Stack ile bunların üstünde açılır. Detay kaydı `route.params` ile alır.
 
@@ -25,6 +25,7 @@ Düzen: Liste ve Kaydedilenler alt sekmelerde (Bottom Tab), Detay Stack ile bunl
 | `src/storage.js` | AsyncStorage ile kaydetme, silme ve okuma |
 | `src/search.js` | Türkçe harflere uygun arama |
 | `src/damage.js` | Hasar verisini tablo satırlarına çevirir |
+| `src/price.js` | Fiyatı metne çevirir |
 | `src/config.js` | API adresi ve sayfa boyutu (10) |
 | `src/theme.js` | Renkler |
 
