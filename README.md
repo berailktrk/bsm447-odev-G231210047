@@ -62,7 +62,9 @@ npx eas-cli build -p android --profile preview
 
 ## APK
 
-_Eklenecek._
+[APK'yı indir ve kur (Expo build sayfası)](https://expo.dev/accounts/brahirabe/projects/bsm447-odev-G231210047/builds/b885e48a-7125-467f-aca8-d89f85344293)
+
+Android telefonda bağlantıyı açıp APK'yı indirerek kurulur; `preview` profiliyle üretildi.
 
 ## Ekran kaydı
 
